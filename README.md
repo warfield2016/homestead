@@ -11,7 +11,7 @@ git clone https://github.com/warfield2016/homestead && cd homestead
 ./homestead client      # 2. build and start the client; prints its HTTPS URL and a passphrase
 ```
 
-**Tutorial:** https://warfield2016.github.io/homestead/ ([中文](https://warfield2016.github.io/homestead/zh.html)). It walks through each command and explains FIDs, custody addresses, app keys, Snapchain messages, read nodes vs validators and storage rent as they come up.
+**Tutorial:** https://homestead.warfield.ai/ ([中文](https://homestead.warfield.ai/zh.html)). It walks through each command and explains FIDs, custody addresses, app keys, Snapchain messages, read nodes vs validators and storage rent as they come up.
 
 ## What's here
 
@@ -47,7 +47,7 @@ Site: `cd site && npm install && npm run build`, output in `site/dist/`.
 
 ## Security model
 
-See the tutorial's [Recovery phrases](https://warfield2016.github.io/homestead/#recovery-phrases) section. Short version: use a test account; the phrase never leaves your browser; the server holds only a scoped, expiring, self-revocable app key; the client is behind a passphrase and HTTPS; Grafana and statsd are bound to localhost.
+See the tutorial's [Recovery phrases](https://homestead.warfield.ai/#recovery-phrases) section. Short version: use a test account; the phrase never leaves your browser; the server holds only a scoped, expiring, self-revocable app key; the client is behind a passphrase and HTTPS; Grafana and statsd are bound to localhost.
 
 ## License
 

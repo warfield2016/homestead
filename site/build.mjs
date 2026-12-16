@@ -8,7 +8,7 @@ import { Marked } from "marked";
 
 const SITE = {
   repo: process.env.HOMESTEAD_REPO ?? "https://github.com/warfield2016/homestead",
-  url: process.env.HOMESTEAD_URL ?? "https://warfield2016.github.io/homestead/",
+  url: process.env.HOMESTEAD_URL ?? "https://homestead.warfield.ai/",
 };
 
 const PAGES = [

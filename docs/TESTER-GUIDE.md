@@ -5,7 +5,7 @@ honest report — including "it broke at step X" — is the most useful thing yo
 
 ## What you'll do
 
-1. Follow the quickstart at the top of the tutorial: https://warfield2016.github.io/homestead/
+1. Follow the quickstart at the top of the tutorial: https://homestead.warfield.ai/
 2. Get to the point where you've posted a cast from **your own** node and client.
 3. Tell us how it went (issue template below), and if you think it deserves it, vouch publicly.
 

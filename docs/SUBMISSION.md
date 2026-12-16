@@ -13,7 +13,7 @@ filtering, write receipts that show when a validator includes your cast. Tutoria
 protocol concept as it comes up, in English and 中文. Found and patched [N] outdated spots in the
 Snapchain and Farcaster docs along the way.
 
-1. Tutorial: https://warfield2016.github.io/homestead/
+1. Tutorial: https://homestead.warfield.ai/
 2. Code (MIT): https://github.com/warfield2016/homestead
 3. Vouch: [link to the tester's cast]
 
