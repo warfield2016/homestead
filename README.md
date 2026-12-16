@@ -1,5 +1,7 @@
 # Homestead
 
+[![CI](https://github.com/warfield2016/homestead/actions/workflows/ci.yml/badge.svg)](https://github.com/warfield2016/homestead/actions/workflows/ci.yml)
+
 Your own Farcaster read node and client, in three commands. No API keys from anyone.
 
 ```bash
