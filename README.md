@@ -45,7 +45,7 @@ Site: `cd site && npm install && npm run build`, output in `site/dist/`.
 
 ## Security model
 
-See the tutorial's [Recovery phrases, honestly](https://warfield2016.github.io/homestead/#recovery-phrases-honestly) section. Short version: use a test account; the phrase never leaves your browser; the server holds only a scoped, expiring, self-revocable app key; the client is behind a passphrase and HTTPS; Grafana and statsd are bound to localhost.
+See the tutorial's [Recovery phrases](https://warfield2016.github.io/homestead/#recovery-phrases) section. Short version: use a test account; the phrase never leaves your browser; the server holds only a scoped, expiring, self-revocable app key; the client is behind a passphrase and HTTPS; Grafana and statsd are bound to localhost.
 
 ## License
 

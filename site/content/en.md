@@ -48,7 +48,7 @@ This page follows those commands in order. Each step says what runs, what it cos
 | Money | Hetzner, at its October 2026 prices: about €130–200/month depending on stock, billed hourly, so €4–7 for a one-day test. Most of it is the 2 TB volume. The script prints the live price and waits for your yes. |
 
 > [!WARNING] Use a test account
-> In step 2 you will either type a recovery phrase into the client or sign with a wallet. A recovery phrase controls an account completely: whoever has it can take the account, its username and anything its wallet holds. Treat it like `rm -rf /`: powerful, occasionally necessary, never casual. Use a throwaway account, and read [Recovery phrases, honestly](#recovery-phrases-honestly) before you paste one anywhere — including here.
+> In step 2 you will either type a recovery phrase into the client or sign with a wallet. A recovery phrase controls an account completely: whoever has it can take the account, its username and anything its wallet holds. Treat it with the same care as `rm -rf /`. Use a throwaway account, and read [Recovery phrases](#recovery-phrases) before you paste one anywhere, including here.
 
 ### Getting a test account
 
@@ -85,7 +85,7 @@ Homestead imports an *existing* account; it doesn't create one, because creating
 
 These are [Snapchain's published requirements](https://snapchain.farcaster.xyz/getting-started): 4 CPU cores, 16 GB of RAM, 2 TB of free disk, and ports 3381–3383 reachable.
 
-The disk is the interesting one. On 2026-10-18 the mainnet snapshot was 5,691 chunks of about 70 MB, roughly 400 GB compressed, and the unpacked database was about 550 GB. You need more than the sum because of how the restore works. From [`snapshot.rs`](https://github.com/farcasterxyz/snapchain/blob/main/src/storage/db/snapshot.rs), for each shard the node:
+Check the disk first. On 2026-10-18 the mainnet snapshot was 5,691 chunks of about 70 MB, roughly 400 GB compressed, and the unpacked database was about 550 GB. You need more than the sum because of how the restore works. From [`snapshot.rs`](https://github.com/farcasterxyz/snapchain/blob/main/src/storage/db/snapshot.rs), for each shard the node:
 
 1. downloads every compressed chunk to `.rocks.snapshot/`,
 2. un-gzips them all into one `.tar` file, also in `.rocks.snapshot/`,
@@ -351,7 +351,7 @@ No transaction, no gas, about a second.
 >
 > One trap if you write this yourself: the gasless `SignedKeyRequest` is signed on the `"Farcaster KeyAdd"` domain (`chainId` 1, no `verifyingContract`). The older onchain flow signs `"Farcaster SignedKeyRequestValidator"` on chain 10. Signatures for one are rejected by the other. Use `getGaslessSignedKeyRequestMetadata`, not `getSignedKeyRequestMetadata`.
 
-### Recovery phrases, honestly
+### Recovery phrases
 
 Balaji's [clarification](https://farcaster.xyz/balajis.eth/0x50184b62) put it well: a developer tutorial should treat a recovery phrase the way a Unix tutorial treats `rm -rf`. So, plainly:
 

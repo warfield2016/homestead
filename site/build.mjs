@@ -12,8 +12,8 @@ const SITE = {
 };
 
 const PAGES = [
-  { lang: "en", file: "index.html", source: "content/en.md", title: "Homestead — your own Farcaster node and client in three commands", other: { href: "zh.html", label: "中文" } },
-  { lang: "zh-CN", file: "zh.html", source: "content/zh.md", title: "Homestead — 三条命令，拥有你自己的 Farcaster 节点与客户端", other: { href: "index.html", label: "English" } },
+  { lang: "en", file: "index.html", source: "content/en.md", title: "Homestead: your own Farcaster node and client in three commands", other: { href: "zh.html", label: "中文" } },
+  { lang: "zh-CN", file: "zh.html", source: "content/zh.md", title: "Homestead：三条命令，拥有你自己的 Farcaster 节点与客户端", other: { href: "index.html", label: "English" } },
 ];
 
 // Content hashes on asset URLs, so a redeploy is never hidden behind a cached stylesheet.
@@ -91,7 +91,11 @@ function render(page) {
   });
 
   const markdown = readFileSync(page.source, "utf8").replaceAll("{{REPO}}", SITE.repo).replaceAll("{{URL}}", SITE.url);
-  const body = marked.parse(markdown);
+  const html = marked.parse(markdown);
+  // The page title and its opening paragraph sit in the dark band; everything after them is the guide.
+  const [opening] = /^<h1>[\s\S]*?<\/h1>\s*<p class="lede">[\s\S]*?<\/p>/.exec(html) ?? [""];
+  if (!opening) throw new Error(`${page.source} must start with a title and a lede paragraph`);
+  const body = html.slice(opening.length);
   const tocHtml = toc
     .filter((t) => t.depth >= 2)
     .map((t) => `<li class="d${t.depth}"><a href="#${t.id}">${t.html}</a></li>`)
@@ -103,8 +107,9 @@ function render(page) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a3a2a">
 <title>${escape(page.title)}</title>
-<meta name="description" content="Provision a server, run a Snapchain read node, and use your own Farcaster client — three commands, no API keys, every protocol concept explained as you go.">
+<meta name="description" content="Provision a server, run a Snapchain read node, and use your own Farcaster client. Three commands, no API keys, every protocol concept explained as you go.">
 <meta property="og:title" content="${escape(page.title)}">
 <meta property="og:description" content="Your own Farcaster read node and client in three commands. No API keys.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -112,14 +117,17 @@ function render(page) {
 <link rel="alternate" hreflang="${page.lang === "en" ? "zh-CN" : "en"}" href="${page.other.href}">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="index.html"><img src="icon.svg" alt="" width="28" height="28">Homestead</a>
-  <nav class="top-links">
+<div class="bar"><div class="wrap mast">
+  <a class="name" href="index.html"><svg viewBox="6 6 52 52" aria-hidden="true" fill="currentColor"><path d="M32 13 12 29v4h5v18h11V39h8v12h11V33h5v-4L32 13Z"/></svg>Homestead</a>
+  <nav>
     <a href="${SITE.repo}">GitHub</a>
     <a href="${page.other.href}" hreflang="${page.lang === "en" ? "zh-CN" : "en"}">${page.other.label}</a>
     <button class="menu" aria-expanded="false" aria-controls="toc">${page.lang === "en" ? "Contents" : "目录"}</button>
   </nav>
-</header>
+</div></div>
+<header class="field"><div class="wrap hero">
+${opening}
+</div></header>
 <div class="layout">
   <nav id="toc" class="toc" aria-label="${page.lang === "en" ? "Contents" : "目录"}"><ol>${tocHtml}</ol></nav>
   <main class="content">
