@@ -24,6 +24,8 @@ git clone {{REPO}} && cd homestead
 
 在电脑或手机上打开这个网址，登录，连接你的测试账户。客户端会获得它自己的应用密钥（app key，不花 gas，不发交易），之后你就可以读时间线、发帖、关注、点赞、转发，并自己决定看哪些应用发出的内容。
 
+客户端已对接真实节点测试，租服务器这一步只用模拟服务测试过；三条命令还没有在真实租用的服务器上完整运行过。见[测试情况](#测试情况)。
+
 用完之后：`./homestead destroy`。在 Hetzner 上测试一天大约花费 4–7 欧元，取决于当时哪些机型有货。
 
 </div>
@@ -259,7 +261,7 @@ curl -s 'localhost:3381/v1/castsByFid?fid=1&pageSize=1&reverse=true' | jq '.mess
 
 ```console
 Your client:   https://203-0-113-7.sslip.io
-Passphrase:    k7pqm-2xw9v-hc4rt-b8nzf   (shown once — save it in your password manager)
+Passphrase:    k7pqm-2xw9v-hc4rt-b8nzf   (shown once, so save it in your password manager)
 ```
 
 节点还在同步时就可以运行这条命令。客户端会先启动，页面会告诉你它在等什么。
@@ -552,6 +554,6 @@ Keys 页面还会列出你账户上的每一把密钥（链上的和免 gas 的�
 
 - 客户端已对接真实主网节点测试（时间线、实时流、讨论串、应用来源识别、节点状态），并有单元测试，其中包括一个离线端到端检查：用浏览器签名构建的 `KEY_ADD` 能通过 `@farcaster/core` 的校验。见 [`docs/TESTING.md`]({{REPO}}/blob/main/docs/TESTING.md)。
 - 命令 0 已对照 Hetzner API 的模拟服务测试（资源创建顺序、防火墙规则、价格计算、`destroy`）。
-- 三条命令在全新机器上的完整运行记录见 [`docs/test-runs/`]({{REPO}}/tree/main/docs/test-runs)，每次都注明日期和 Snapchain 版本。
+- **尚未测试：** 在真实租用的服务器上完整运行三条命令，以及通过真实节点发帖。第一次完整运行会记录在 [`docs/test-runs/`]({{REPO}}/tree/main/docs/test-runs)。
 
 基于 Snapchain 0.14.2–0.14.3（引擎 V20）、`@farcaster/core` 0.20.0 和 Ubuntu 24.04。最后核对于 2026-10-19。

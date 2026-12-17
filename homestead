@@ -216,7 +216,7 @@ cmd_client() {
 
   printf '\n%sYour client:%s   %s\n' "$GREEN$BOLD" "$RESET" "$url"
   if [[ -n "$passphrase" ]]; then
-    printf '%sPassphrase:%s    %s   %s(shown once — save it in your password manager)%s\n' "$BOLD" "$RESET" "$passphrase" "$DIM" "$RESET"
+    printf '%sPassphrase:%s    %s   %s(shown once, so save it in your password manager)%s\n' "$BOLD" "$RESET" "$passphrase" "$DIM" "$RESET"
   else
     printf '%sPassphrase:%s    unchanged (use --new-passphrase to rotate it)\n' "$BOLD" "$RESET"
   fi

@@ -32,6 +32,10 @@ git clone https://github.com/warfield2016/homestead && cd homestead
 - **App key:** gasless `KEY_ADD` (no transaction). The recovery phrase, if you use one, stays in the browser tab; only two EIP-712 signatures reach the server. A browser-wallet option avoids the phrase entirely. The key is scoped to casts, reactions and follows, expires after 30 days unused, and can revoke itself from the Keys page.
 - **Client filtering:** every cast shows which app signed it (`signer` → signer record → `requestFid`), and you can hide or exclusively show any app's casts.
 
+## What has been tested
+
+The client was tested against a live mainnet node, and the server step against a mock of the Hetzner API. The three commands have not yet been run together on a real rented server. Details: [`docs/TESTING.md`](docs/TESTING.md).
+
 ## Develop
 
 ```bash

@@ -24,6 +24,8 @@ git clone {{REPO}} && cd homestead
 
 Open the URL on your laptop or phone, log in, and connect your test account. The client gets its own app key (no gas, no transaction), and then you can read your feed, cast, follow, like, recast, and choose which apps' casts you see.
 
+I have tested the client against a live node and the server step against a mock, but not yet all three commands on a real rented server. See [what has been tested](#what-has-been-tested).
+
 When you're done: `./homestead destroy`. A one-day test on Hetzner costs roughly €4–7, depending on which server types are in stock.
 
 </div>
@@ -154,7 +156,7 @@ It asks you two things, the same two Farcaster's installer asks: to acknowledge 
 > - **Validators** propose and vote on blocks with [Malachite](https://github.com/informalsystems/malachite) BFT consensus. A block is final once more than two-thirds of the validator set's weight has voted for it. Validators are a fixed, permissioned set.
 > - **Read nodes** run the same binary with `read_node = true`. They never vote. They download decided blocks from peers and apply them, so they end up with exactly the same state, a moment later. Anyone can run one.
 >
-> Your node is a read node. That's the whole trick: a full, verifiable copy of Farcaster, no permission needed.
+> Your node is a read node. It gives you a full copy of Farcaster that you can verify yourself, and you don't need anyone's permission.
 
 ### What the command does
 
@@ -259,7 +261,7 @@ That's a raw message, the thing everything else is built from:
 
 ```console
 Your client:   https://203-0-113-7.sslip.io
-Passphrase:    k7pqm-2xw9v-hc4rt-b8nzf   (shown once — save it in your password manager)
+Passphrase:    k7pqm-2xw9v-hc4rt-b8nzf   (shown once, so save it in your password manager)
 ```
 
 You can run this while the node is still syncing. The client starts, and its pages tell you what they're waiting for.
@@ -353,7 +355,7 @@ No transaction, no gas, about a second.
 
 ### Recovery phrases
 
-Balaji's [clarification](https://farcaster.xyz/balajis.eth/0x50184b62) put it well: a developer tutorial should treat a recovery phrase the way a Unix tutorial treats `rm -rf`. So, plainly:
+Balaji's [clarification](https://farcaster.xyz/balajis.eth/0x50184b62) says a developer tutorial should treat a recovery phrase the way a Unix tutorial treats `rm -rf`. So:
 
 - **Use a test account.** Not your main account, not an account whose username you care about, not one whose wallet holds anything.
 - **Only paste a phrase into software whose code you've read or whose developers you trust.** That applies to Homestead too. Don't take this page's word for it.
@@ -528,7 +530,7 @@ Every read is a GET you can run yourself against `localhost:3381`:
 | `/v1/events?shard_index=&from_event_id=` | the live stream |
 | `POST /v1/submitMessage` | every write, as protobuf bytes |
 
-### Things we found out of date
+### Things I found out of date
 
 Building this meant checking every claim against the Snapchain source. These are the places the docs had drifted, with the fixes we prepared ([details and status]({{REPO}}/blob/main/docs/upstream/README.md)):
 
@@ -552,6 +554,6 @@ Building this meant checking every claim against the Snapchain source. These are
 
 - The client against a live mainnet node (feed, live tail, threads, client attribution, node status) and its unit tests, including an offline end-to-end check that a `KEY_ADD` built from browser signatures passes `@farcaster/core` validation. See [`docs/TESTING.md`]({{REPO}}/blob/main/docs/TESTING.md).
 - Command 0 against a mock of the Hetzner API (resource order, firewall rules, price arithmetic, `destroy`).
-- Full fresh-machine runs of all three commands are logged in [`docs/test-runs/`]({{REPO}}/tree/main/docs/test-runs), with the date and Snapchain version of each.
+- **Not tested yet:** the three commands on a real rented server, and posting through a live node. The first full run will be logged in [`docs/test-runs/`]({{REPO}}/tree/main/docs/test-runs).
 
 Built against Snapchain 0.14.2–0.14.3 (engine V20), `@farcaster/core` 0.20.0 and Ubuntu 24.04. Last checked 2026-10-19.
