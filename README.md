@@ -49,6 +49,10 @@ Read-only UI against any node, no key: `HOMESTEAD_DEMO=true DEMO_FID=<fid> HUB_U
 
 Site: `cd site && npm install && npm run build`, output in `site/dist/`.
 
+## Contributing
+
+Test runs on a real server are the most useful contribution right now. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Security model
 
 See the tutorial's [Recovery phrases](https://homestead.warfield.ai/#recovery-phrases) section. Short version: use a test account; the phrase never leaves your browser; the server holds only a scoped, expiring, self-revocable app key; the client is behind a passphrase and HTTPS; Grafana and statsd are bound to localhost.
